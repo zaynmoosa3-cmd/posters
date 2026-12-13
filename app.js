@@ -715,7 +715,10 @@
       seenIds.add(it.id);
       var copy = Object.assign({}, it);
       var prev = old.get(it.id);
-      if (prev && prev.broken && prev.brokenAt && Date.now() - prev.brokenAt < 3600e3) copy.broken = true;
+      // A Drive upload usually 'breaks' only because Drive hasn't made its thumbnail yet,
+      // so retry it at the next folder check; other images wait an hour.
+      var retryMs = it.driveId ? 4 * 60e3 : 3600e3;
+      if (prev && prev.broken && prev.brokenAt && Date.now() - prev.brokenAt < retryMs) copy.broken = true;
       (it.seed ? seeds : rest).push(copy);
     });
     rest.sort(function (a, b) {
