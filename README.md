@@ -31,7 +31,7 @@ The repo is `zaynmoosa3-cmd/posters`. Pages is set to build from **GitHub Action
 1. Make an account at themoviedb.org. Then go to **Settings → API → Create**, choose *Personal / non-commercial*, and fill in the short form.
 2. Copy the **API Read Access Token** (the long one) or the **API Key**.
 3. In the GitHub repo, go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `TMDB_KEY` and paste the key.
-   Or, from a terminal: `gh secret set TMDB_KEY --repo zaynmoosa3-cmd/posters`, then paste the key when it asks.
+   Or copy the key and run `bash scripts/save_key.sh tmdb` from this folder. It checks the key with TMDB first, saves it only if it works, and never prints it. (`bash scripts/save_key.sh drive` does the same for the Drive key.)
 4. Go to **Actions → Update posters and publish → Run workflow** so the new key is used right away.
 
 Without a key it still works. It uses the smaller posters from Letterboxd and skips the films listed in `seeds`.
