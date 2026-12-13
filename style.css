@@ -1,0 +1,285 @@
+/* Now Showing: poster wall. Kept to CSS that 2017-era TV browsers understand. */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #f3eee4;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+body.idle, body.idle * { cursor: none !important; }
+
+#stage {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-transform-origin: 50% 50%;
+  transform-origin: 50% 50%;
+  font-size: var(--fs, 18px);
+}
+
+/* ---------- Backdrop ---------- */
+
+#backdrop {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+  overflow: hidden;
+  background: #000;
+}
+#backdrop canvas {
+  position: absolute;
+  left: -6%;
+  top: -6%;
+  width: 112%;
+  height: 112%;
+  opacity: 0;
+  -webkit-filter: blur(28px) brightness(0.42) saturate(1.25);
+  filter: blur(28px) brightness(0.42) saturate(1.25);
+  -webkit-transition: opacity 2.2s ease;
+  transition: opacity 2.2s ease;
+}
+#backdrop canvas.in { opacity: 1; }
+#backdrop .vignette {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%);
+}
+body.wall #backdrop { background: #050505; }
+
+/* ---------- Posters ---------- */
+
+#posters {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+}
+.slot {
+  position: absolute;
+}
+.layer {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+  opacity: 0;
+  -webkit-transition: opacity 1.4s ease;
+  transition: opacity 1.4s ease;
+  will-change: opacity;
+}
+.layer.in { opacity: 1; }
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 1.4vmin 4.5vmin rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+body.black .art { box-shadow: none; }
+body.wall .art { border-radius: 2px; box-shadow: 0 0.6vmin 2vmin rgba(0, 0, 0, 0.7); }
+
+/* Photos and other non-poster shapes: whole image, over a blurred copy of itself */
+.layer.photo { overflow: hidden; border-radius: 3px; }
+.layer.photo .fill {
+  position: absolute;
+  left: -8%; top: -8%;
+  width: 116%; height: 116%;
+  -webkit-filter: blur(18px) brightness(0.55);
+  filter: blur(18px) brightness(0.55);
+}
+.layer.photo .art {
+  position: relative;
+  object-fit: contain;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* ---------- Messages (empty / connecting) ---------- */
+
+#message {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  text-align: center;
+  padding: 6%;
+  box-sizing: border-box;
+}
+#message[hidden] { display: none; }
+.marquee {
+  color: #f2b544;
+  font-weight: 700;
+  font-size: 2.2em;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  margin: 0 0 0.6em 0.32em;
+}
+#message p { margin: 0.3em 0; font-size: 1.05em; color: #d8d1c4; max-width: 30em; line-height: 1.45; }
+#message p.small { font-size: 0.78em; color: #8f887c; }
+#message .qrbox { margin-top: 1.2em; }
+
+/* ---------- Settings menu ---------- */
+
+#menu {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  z-index: 20;
+}
+#menu[hidden] { display: none; }
+.panel {
+  width: 92%;
+  max-width: 30em;
+  max-height: 94%;
+  overflow: auto;
+  box-sizing: border-box;
+  background: rgba(17, 16, 15, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.6em;
+  padding: 0.9em 0 0.7em;
+  box-shadow: 0 2em 6em rgba(0, 0, 0, 0.7);
+}
+.panel-title {
+  padding: 0 1.15em 0.55em;
+  font-size: 0.72em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f2b544;
+  font-weight: 700;
+}
+.row {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between;
+  padding: 0.5em 0.7em 0.5em 0.95em;
+  border-left: 0.2em solid transparent;
+  cursor: pointer;
+  min-height: 1.6em;
+}
+.row.focus {
+  background: rgba(255, 255, 255, 0.09);
+  border-left-color: #f2b544;
+}
+.row .label { color: #e9e3d8; }
+.row.action .label { color: #f3eee4; }
+.row .value {
+  color: #b9b2a5;
+  white-space: nowrap;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+}
+.row.focus .value { color: #fff; }
+.row .arr {
+  display: inline-block;
+  min-width: 1.5em;
+  text-align: center;
+  font-weight: 700;
+  opacity: 0.3;
+  padding: 0 0.1em;
+}
+.row.focus .arr { opacity: 0.85; color: #f2b544; }
+.row .go { opacity: 0.35; padding: 0 0.45em 0 0.5em; }
+.row.focus .go { opacity: 0.9; color: #f2b544; }
+.panel-foot {
+  padding: 0.75em 1.15em 0;
+  font-size: 0.6em;
+  color: #8a8478;
+  line-height: 1.5;
+}
+
+/* ---------- QR overlay ---------- */
+
+#qr {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  text-align: center;
+  z-index: 25;
+  padding: 4%;
+  box-sizing: border-box;
+}
+#qr[hidden] { display: none; }
+#qr h2 { margin: 0 0 0.5em; font-size: 1.6em; font-weight: 700; letter-spacing: 0.02em; }
+#qr p { margin: 0.35em 0; color: #d8d1c4; max-width: 26em; line-height: 1.45; }
+#qr p.small { color: #8f887c; font-size: 0.75em; }
+.qrbox {
+  background: #fff;
+  padding: 0.6em;
+  border-radius: 0.5em;
+  line-height: 0;
+  margin: 0.4em 0 0.9em;
+}
+.qrbox img { width: 11em; height: 11em; display: block; }
+
+/* ---------- Toast ---------- */
+
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  background: rgba(14, 13, 12, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f3eee4;
+  padding: 0.55em 1.1em;
+  border-radius: 2em;
+  font-size: 0.85em;
+  white-space: nowrap;
+  opacity: 0;
+  -webkit-transition: opacity 0.35s ease;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 30;
+}
+#toast.show { opacity: 1; }
+
+/* ---------- Debug ---------- */
+
+#debug {
+  position: absolute;
+  left: 1%;
+  top: 1%;
+  margin: 0;
+  padding: 0.7em 0.9em;
+  background: rgba(0, 0, 0, 0.78);
+  color: #b7f5c4;
+  font: 12px/1.45 Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-size: calc(var(--fs, 18px) * 0.58);
+  white-space: pre;
+  pointer-events: none;
+  z-index: 40;
+  border-radius: 0.4em;
+  max-width: 96%;
+  overflow: hidden;
+}
+#debug[hidden] { display: none; }
+
+/* ---------- Night ---------- */
+
+#night {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: #000;
+  z-index: 100;
+  cursor: none;
+}
+#night[hidden] { display: none; }

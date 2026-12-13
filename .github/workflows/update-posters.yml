@@ -1,0 +1,79 @@
+name: Update posters and publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Once a day (10:23 UTC). Edit to taste; GitHub may run it a little late.
+    - cron: "23 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: posters
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install QR code maker
+        run: pip install --quiet "segno>=1.6,<2"
+
+      - name: Update posters
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+        run: python3 scripts/update_posters.py
+
+      - name: Save the poster list to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posters.json data
+          [ -f qr.svg ] && git add qr.svg || git rm --cached --ignore-unmatch --quiet qr.svg
+          if git diff --cached --quiet; then
+            echo "Poster list unchanged."
+          else
+            git commit --quiet -m "Update posters"
+            git pull --rebase --quiet && git push --quiet || echo "::warning title=Save::Couldn't save posters.json back to the repo this time. The wall is still published."
+          fi
+
+      - name: Collect the site
+        run: |
+          mkdir _site
+          cp index.html app.js style.css config.json posters.json manifest.webmanifest _site/
+          cp -R icons uploads _site/
+          [ -f qr.svg ] && cp qr.svg _site/ || true
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Show the link
+        run: |
+          echo "## Your poster wall" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Your poster wall: ${{ steps.deployment.outputs.page_url }}"

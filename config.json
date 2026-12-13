@@ -1,0 +1,24 @@
+{
+  "title": "Now Showing",
+  "letterboxd": {
+    "username": "",
+    "minRating": 4.5,
+    "includeLiked": false
+  },
+  "seeds": [],
+  "exclude": [],
+  "display": {
+    "layout": "auto",
+    "rotate": 0,
+    "secondsPerPoster": 60,
+    "backdrop": "blur",
+    "maxPosters": 300,
+    "sleep": true,
+    "nightMode": { "from": "23:30", "to": "08:00" }
+  },
+  "drive": {
+    "folderId": "",
+    "apiKey": ""
+  },
+  "addPostersUrl": ""
+}

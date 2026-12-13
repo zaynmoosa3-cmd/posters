@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Now Showing</title>
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Now Showing">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="backdrop">
+    <canvas id="bd0" width="32" height="18"></canvas>
+    <canvas id="bd1" width="32" height="18"></canvas>
+    <div class="vignette"></div>
+  </div>
+  <div id="posters" aria-live="polite"></div>
+  <div id="message">
+    <div class="marquee">Now Showing</div>
+    <p>Connecting…</p>
+  </div>
+  <div id="menu" hidden role="dialog" aria-label="Settings for this screen"></div>
+  <div id="qr" hidden role="dialog" aria-label="Add posters"></div>
+  <div id="toast" role="status"></div>
+  <pre id="debug" hidden></pre>
+</div>
+<div id="night" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
