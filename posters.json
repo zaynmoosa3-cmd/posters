@@ -1,13 +1,13 @@
 {
-  "addPostersUrl": "https://github.com/zaynmoosa3-cmd/posters/upload/main/uploads",
+  "addPostersUrl": "https://drive.google.com/drive/folders/1Y5P647Vjg5r7VYbjW0qXQduiLPCwt3-E",
   "appVersion": "14865bb7db",
-  "build": "55d79be",
+  "build": "23f8f98",
   "counts": {
     "films": 8,
     "seeds": 0,
     "uploads": 0
   },
-  "generated": "2026-12-13T21:10:04Z",
+  "generated": "2026-12-13T21:11:42Z",
   "items": [
     {
       "added": "2026-12-09T05:45:45Z",
@@ -94,7 +94,6 @@
   "qr": "qr.svg",
   "tmdb": false,
   "warnings": [
-    "TMDB: The TMDB_KEY secret was rejected by TMDB. Re-copy the API Read Access Token (or API Key) into the repo secret.",
-    "Drive: The Drive folder is set, but there's no DRIVE_API_KEY repo secret yet, so screens can't read it. The QR code opens the GitHub uploads folder until the key is added."
+    "TMDB: The TMDB_KEY secret was rejected by TMDB. Re-copy the API Read Access Token (or API Key) into the repo secret."
   ]
 }
