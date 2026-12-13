@@ -1,13 +1,16 @@
 {
+  "addPostersUrl": "https://github.com/zaynmoosa3-cmd/posters/upload/main/uploads",
   "appVersion": "14865bb7db",
+  "build": "55e9cd9",
   "counts": {
     "films": 0,
     "seeds": 0,
     "uploads": 0
   },
-  "generated": "2026-12-13T20:31:34Z",
+  "generated": "2026-12-13T20:32:19Z",
   "items": [],
   "letterboxd": "skipped",
+  "qr": "qr.svg",
   "tmdb": false,
   "warnings": [
     "Letterboxd: No username in config.json (letterboxd.username), so no films were read from Letterboxd."
