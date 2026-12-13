@@ -1,13 +1,13 @@
 {
   "addPostersUrl": "https://github.com/zaynmoosa3-cmd/posters/upload/main/uploads",
   "appVersion": "14865bb7db",
-  "build": "5fc5d88",
+  "build": "6ff4349",
   "counts": {
     "films": 8,
     "seeds": 0,
     "uploads": 0
   },
-  "generated": "2026-12-13T20:38:43Z",
+  "generated": "2026-12-13T20:52:00Z",
   "items": [
     {
       "added": "2026-12-09T05:45:45Z",
@@ -92,5 +92,8 @@
   ],
   "letterboxd": "ok",
   "qr": "qr.svg",
-  "tmdb": false
+  "tmdb": false,
+  "warnings": [
+    "Drive: The Drive folder is set, but there's no DRIVE_API_KEY repo secret yet, so screens can't read it. The QR code opens the GitHub uploads folder until the key is added."
+  ]
 }
