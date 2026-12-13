@@ -14,10 +14,13 @@
     "backdrop": "blur",
     "maxPosters": 300,
     "sleep": true,
-    "nightMode": { "from": "23:30", "to": "08:00" }
+    "nightMode": {
+      "from": "23:30",
+      "to": "08:00"
+    }
   },
   "drive": {
-    "folderId": "",
+    "folderId": "1Y5P647Vjg5r7VYbjW0qXQduiLPCwt3-E",
     "apiKey": ""
   },
   "addPostersUrl": ""

@@ -457,9 +457,13 @@ def qr_target(cfg):
     url = (cfg.get("addPostersUrl") or "").strip()
     if url:
         return url
-    folder = ((cfg.get("drive") or {}).get("folderId") or "").strip()
-    if folder:
+    drive = cfg.get("drive") or {}
+    folder = (drive.get("folderId") or "").strip()
+    has_key = bool((drive.get("apiKey") or os.environ.get("DRIVE_API_KEY") or "").strip())
+    if folder and has_key:
         return f"https://drive.google.com/drive/folders/{folder}"
+    if folder:
+        warn("Drive", "The Drive folder is set, but there's no DRIVE_API_KEY repo secret yet, so screens can't read it. The QR code opens the GitHub uploads folder until the key is added.")
     repo = os.environ.get("GITHUB_REPOSITORY")
     if repo:
         return f"https://github.com/{repo}/upload/main/uploads"

@@ -7,9 +7,10 @@ One web link that turns any screen into a rotating movie-poster display. That in
 ### Setup status
 - [x] **A. GitHub hosting.** The repo, workflow and GitHub Pages are set up and the link works.
 - [x] **C. Turned on.** The workflow runs on every change and once a day.
-- [ ] **Letterboxd username.** Put Nat's username in `config.json` → `"letterboxd": { "username": "…" }`.
-- [ ] **B. TMDB key** for full-resolution posters and seeds. Add it yourself as the `TMDB_KEY` repo secret (steps below).
-- [ ] **D. Shared Drive folder** for QR uploads (optional). Until it's set up, the QR code opens the repo's `uploads/` folder on GitHub.
+- [x] **Letterboxd.** Following `iloveletitshine`.
+- [ ] **B. TMDB key** for seeds and TMDB posters: the `TMDB_KEY` repo secret.
+- [x] **D. Shared Drive folder** "Poster wall" is made, shared as *Anyone with the link → Viewer*, and its ID is in `config.json`.
+- [ ] **D. Drive API key**: the `DRIVE_API_KEY` repo secret. Until it's added, the QR code opens the repo's `uploads/` folder on GitHub.
 
 ---
 
@@ -47,7 +48,7 @@ This is what the on-screen QR code opens.
 3. Go to console.cloud.google.com and create a project. Then open **APIs & Services → Library → Google Drive API → Enable**. Next, go to **Credentials → Create credentials → API key**. Edit the key:
    - *API restrictions:* **Google Drive API** only
    - *Application restrictions:* **Websites** → `https://zaynmoosa3-cmd.github.io/*`
-4. In the repo, open `config.json`, click the pencil icon, fill in `"folderId"` and `"apiKey"` under `"drive"`, and commit. The QR code switches to the Drive folder after the next update, a minute or two later.
+4. Put the folder ID in `config.json` under `"drive"` → `"folderId"`. Save the API key as a repo secret named `DRIVE_API_KEY` (same place as `TMDB_KEY`), not in `config.json`: GitHub flags Google keys committed to public repos. The workflow adds the key to the published copy of `config.json`, which is safe because the key only works from your site's address. Run the workflow once; the QR code switches to the Drive folder.
 
 **No Google account?** Drop JPG or PNG images into the repo's `uploads/` folder on GitHub (**Add file → Upload files**). They appear after the next update, a few minutes later.
 
@@ -128,7 +129,7 @@ Add these to the end of the link: `?layout=wall`, `?layout=single`, `?rotate=90`
 | `display.maxPosters` | Most posters in rotation (newest first; seeds always stay) |
 | `display.sleep` | `true` turns night mode on by default; `false` turns it off |
 | `display.nightMode` | Night hours, e.g. `{"from": "23:30", "to": "08:00"}` |
-| `drive.folderId`, `drive.apiKey` | The shared upload folder (section D) |
+| `drive.folderId` | The shared upload folder (section D). Its API key goes in the `DRIVE_API_KEY` repo secret. |
 | `addPostersUrl` | Where the QR code points, if not the Drive folder |
 
 The `display` settings are defaults for every screen. Link options and each screen's own menu choices override them.

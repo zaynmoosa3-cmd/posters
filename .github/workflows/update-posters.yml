@@ -33,6 +33,7 @@ jobs:
       - name: Update posters
         env:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
+          DRIVE_API_KEY: ${{ secrets.DRIVE_API_KEY }}
         run: python3 scripts/update_posters.py
 
       - name: Save the poster list to the repo
@@ -49,11 +50,17 @@ jobs:
           fi
 
       - name: Collect the site
+        env:
+          DRIVE_API_KEY: ${{ secrets.DRIVE_API_KEY }}
         run: |
           mkdir _site
           cp index.html app.js style.css config.json posters.json manifest.webmanifest _site/
           cp -R icons uploads _site/
           [ -f qr.svg ] && cp qr.svg _site/ || true
+          # The Drive key is a browser key (locked to this site's address), so
+          # screens need it. It lives in a repo secret and is added only to the
+          # published config.json, never committed.
+          python3 -c 'import json, os; p = "_site/config.json"; c = json.load(open(p)); k = os.environ.get("DRIVE_API_KEY", "").strip(); c.setdefault("drive", {}); c["drive"]["apiKey"] = c["drive"].get("apiKey") or k; json.dump(c, open(p, "w"), indent=2)'
 
       - uses: actions/configure-pages@v6
 
