@@ -480,6 +480,18 @@
       "tmdbId": 49520,
       "year": 2011
     },
+    "tmdb:508883": {
+      "firstSeen": "2026-12-21T05:19:26Z",
+      "lastEntry": "2026-12-21T05:19:26Z",
+      "lbPoster": "https://a.ltrbxd.com/resized/film-poster/4/3/8/6/9/2/438692-the-boy-and-the-heron-0-600-0-900-crop.jpg?v=521e114164",
+      "liked": false,
+      "ratedAt": "2026-12-21T05:19:26Z",
+      "rating": 4.0,
+      "slug": "the-boy-and-the-heron",
+      "title": "The Boy and the Heron",
+      "tmdbId": 508883,
+      "year": 2023
+    },
     "tmdb:530385": {
       "firstSeen": "2026-12-18T03:33:13Z",
       "lastEntry": "2026-12-18T03:33:13Z",
