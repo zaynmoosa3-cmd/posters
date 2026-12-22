@@ -120,6 +120,18 @@
       "tmdbId": 1340206,
       "year": 2025
     },
+    "tmdb:13673": {
+      "firstSeen": "2026-12-22T04:37:49Z",
+      "lastEntry": "2026-12-22T04:37:49Z",
+      "lbPoster": "https://a.ltrbxd.com/resized/film-poster/4/3/6/9/1/43691-christmas-with-the-kranks-0-600-0-900-crop.jpg?v=4b58d9ca7c",
+      "liked": false,
+      "ratedAt": "2026-12-22T04:37:49Z",
+      "rating": 1.5,
+      "slug": "christmas-with-the-kranks",
+      "title": "Christmas with the Kranks",
+      "tmdbId": 13673,
+      "year": 2004
+    },
     "tmdb:136795": {
       "firstSeen": "2026-09-11T03:17:01Z",
       "lastEntry": "2026-09-11T03:17:01Z",
