@@ -252,6 +252,18 @@
       "tmdbId": 1458099,
       "year": 2026
     },
+    "tmdb:14926": {
+      "firstSeen": "2026-12-23T21:03:24Z",
+      "lastEntry": "2026-12-23T21:03:24Z",
+      "lbPoster": "https://a.ltrbxd.com/resized/film-poster/4/2/7/0/6/42706-uptown-girls-0-600-0-900-crop.jpg?v=df6971a9e3",
+      "liked": false,
+      "ratedAt": "2026-12-23T21:03:24Z",
+      "rating": 4.0,
+      "slug": "uptown-girls",
+      "title": "Uptown Girls",
+      "tmdbId": 14926,
+      "year": 2003
+    },
     "tmdb:1492640": {
       "firstSeen": "2026-10-06T05:47:14Z",
       "lastEntry": "2026-10-06T05:47:14Z",
@@ -599,6 +611,18 @@
       "title": "The Lorax",
       "tmdbId": 73723,
       "year": 2012
+    },
+    "tmdb:803796": {
+      "firstSeen": "2026-12-23T21:01:31Z",
+      "lastEntry": "2026-12-23T21:01:31Z",
+      "lbPoster": "https://a.ltrbxd.com/resized/film-poster/7/2/0/9/5/3/720953-kpop-demon-hunters-0-600-0-900-crop.jpg?v=c17c36fa7f",
+      "liked": false,
+      "ratedAt": "2026-12-23T21:01:31Z",
+      "rating": 2.0,
+      "slug": "kpop-demon-hunters",
+      "title": "KPop Demon Hunters",
+      "tmdbId": 803796,
+      "year": 2025
     },
     "tmdb:85446": {
       "firstSeen": "2026-09-26T17:51:24Z",
