@@ -180,6 +180,18 @@
       "tmdbId": 1379537,
       "year": 2026
     },
+    "tmdb:1391239": {
+      "firstSeen": "2026-12-24T23:46:26Z",
+      "lastEntry": "2026-12-24T23:46:26Z",
+      "lbPoster": "https://a.ltrbxd.com/resized/film-poster/1/2/7/5/4/9/7/1275497-the-debut-2026-0-600-0-900-crop.jpg?v=76be53a57f",
+      "liked": false,
+      "ratedAt": "2026-12-24T23:46:26Z",
+      "rating": 4.0,
+      "slug": "the-debut-2026",
+      "title": "The Debut",
+      "tmdbId": 1391239,
+      "year": 2026
+    },
     "tmdb:1423191": {
       "firstSeen": "2026-09-24T12:36:45Z",
       "lastEntry": "2026-09-24T12:36:45Z",
@@ -635,6 +647,18 @@
       "title": "Step Up Revolution",
       "tmdbId": 85446,
       "year": 2012
+    },
+    "tmdb:88": {
+      "firstSeen": "2026-12-25T04:20:13Z",
+      "lastEntry": "2026-12-25T04:20:13Z",
+      "lbPoster": "https://a.ltrbxd.com/resized/film-poster/5/1/9/6/2/51962-dirty-dancing-0-600-0-900-crop.jpg?v=62e57df498",
+      "liked": false,
+      "ratedAt": "2026-12-25T04:20:13Z",
+      "rating": 2.5,
+      "slug": "dirty-dancing",
+      "title": "Dirty Dancing",
+      "tmdbId": 88,
+      "year": 1987
     },
     "tmdb:8835": {
       "firstSeen": "2026-08-30T04:38:25Z",
