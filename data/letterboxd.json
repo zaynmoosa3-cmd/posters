@@ -456,6 +456,18 @@
       "tmdbId": 18240,
       "year": 2009
     },
+    "tmdb:18320": {
+      "firstSeen": "2026-12-28T18:35:50Z",
+      "lastEntry": "2026-12-28T18:35:50Z",
+      "lbPoster": "https://a.ltrbxd.com/resized/film-poster/4/0/4/2/9/40429-the-young-victoria-0-600-0-900-crop.jpg?v=f8bf926518",
+      "liked": false,
+      "ratedAt": "2026-12-28T18:35:50Z",
+      "rating": 2.5,
+      "slug": "the-young-victoria",
+      "title": "The Young Victoria",
+      "tmdbId": 18320,
+      "year": 2009
+    },
     "tmdb:212778": {
       "firstSeen": "2026-09-12T18:37:24Z",
       "lastEntry": "2026-09-12T18:37:24Z",
