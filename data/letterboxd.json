@@ -96,6 +96,18 @@
       "tmdbId": 1283515,
       "year": 2026
     },
+    "tmdb:1288059": {
+      "firstSeen": "2026-12-29T02:32:02Z",
+      "lastEntry": "2026-12-29T02:32:02Z",
+      "lbPoster": "https://a.ltrbxd.com/resized/film-poster/1/1/7/0/9/5/4/1170954-i-want-your-sex-0-600-0-900-crop.jpg?v=c13a0c57b7",
+      "liked": false,
+      "ratedAt": "2026-12-29T02:32:02Z",
+      "rating": 3.0,
+      "slug": "i-want-your-sex",
+      "title": "I Want Your Sex",
+      "tmdbId": 1288059,
+      "year": 2026
+    },
     "tmdb:1300968": {
       "firstSeen": "2026-12-03T01:35:16Z",
       "lastEntry": "2026-12-03T01:35:16Z",
@@ -106,6 +118,18 @@
       "slug": "the-hunger-games-sunrise-on-the-reaping",
       "title": "The Hunger Games: Sunrise on the Reaping",
       "tmdbId": 1300968,
+      "year": 2026
+    },
+    "tmdb:1302904": {
+      "firstSeen": "2026-12-29T02:30:25Z",
+      "lastEntry": "2026-12-29T02:30:25Z",
+      "lbPoster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/5/0/2/2/1185022-practical-magic-2-0-600-0-900-crop.jpg?v=60d1a61510",
+      "liked": false,
+      "ratedAt": "2026-12-29T02:30:25Z",
+      "rating": 2.5,
+      "slug": "practical-magic-2",
+      "title": "Practical Magic 2",
+      "tmdbId": 1302904,
       "year": 2026
     },
     "tmdb:1317288": {
@@ -491,6 +515,18 @@
       "title": "Field of Dreams",
       "tmdbId": 2323,
       "year": 1989
+    },
+    "tmdb:24803": {
+      "firstSeen": "2026-12-29T14:02:35Z",
+      "lastEntry": "2026-12-29T14:02:35Z",
+      "lbPoster": "https://a.ltrbxd.com/resized/sm/upload/ca/ge/3i/f3/4BFGuCcdV7y8mFYzBhgj00d3b1z-0-600-0-900-crop.jpg?v=49759c0e8a",
+      "liked": false,
+      "ratedAt": "2026-12-29T14:02:35Z",
+      "rating": 3.5,
+      "slug": "julie-julia",
+      "title": "Julie & Julia",
+      "tmdbId": 24803,
+      "year": 2009
     },
     "tmdb:254320": {
       "firstSeen": "2026-11-08T02:01:21Z",
